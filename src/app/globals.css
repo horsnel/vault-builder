@@ -79,37 +79,38 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Vault 60-30-10 overrides */
+  --background: #0a0a0b;
+  --foreground: #e4e4e7;
+  --card: #1a1a1e;
+  --card-foreground: #e4e4e7;
+  --popover: #1a1a1e;
+  --popover-foreground: #e4e4e7;
+  --primary: #e4e4e7;
+  --primary-foreground: #0a0a0b;
+  --secondary: #25252a;
+  --secondary-foreground: #e4e4e7;
+  --muted: #25252a;
+  --muted-foreground: #a1a1aa;
+  --accent: #25252a;
+  --accent-foreground: #e4e4e7;
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #a855f7;
+  --chart-1: #a855f7;
+  --chart-2: #06b6d4;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #ef4444;
+  --sidebar: #1a1a1e;
+  --sidebar-foreground: #e4e4e7;
+  --sidebar-primary: #a855f7;
+  --sidebar-primary-foreground: #e4e4e7;
+  --sidebar-accent: #25252a;
+  --sidebar-accent-foreground: #e4e4e7;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #a855f7;
 }
 
 @layer base {
@@ -119,4 +120,124 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Vault-specific custom properties */
+:root {
+  --vault-bg-60: #0a0a0b;
+  --vault-bg-30: #1a1a1e;
+  --vault-accent-10: #a855f7;
+  --vault-glow: 0 0 20px var(--vault-accent-10), 0 0 40px var(--vault-accent-10), 0 0 60px color-mix(in srgb, var(--vault-accent-10) 30%, transparent);
+  --vault-glow-sm: 0 0 10px var(--vault-accent-10), 0 0 20px color-mix(in srgb, var(--vault-accent-10) 20%, transparent);
+}
+
+/* Glow utilities */
+.glow-text {
+  text-shadow: var(--vault-glow-sm);
+}
+
+.glow-border {
+  box-shadow: var(--vault-glow);
+}
+
+.glow-border-sm {
+  box-shadow: var(--vault-glow-sm);
+}
+
+.glow-button {
+  box-shadow: var(--vault-glow-sm);
+  transition: box-shadow 0.3s ease;
+}
+
+.glow-button:hover {
+  box-shadow: var(--vault-glow);
+}
+
+/* Pulse animation for locked vault */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: var(--vault-glow-sm); }
+  50% { box-shadow: var(--vault-glow); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Blur transition for vault unlock */
+@keyframes blur-clear {
+  from { filter: blur(20px); opacity: 0.5; }
+  to { filter: blur(0); opacity: 1; }
+}
+
+.animate-blur-clear {
+  animation: blur-clear 1.5s ease-out forwards;
+}
+
+/* Custom scrollbar */
+.vault-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vault-scroll::-webkit-scrollbar-track {
+  background: var(--vault-bg-30);
+}
+
+.vault-scroll::-webkit-scrollbar-thumb {
+  background: var(--vault-accent-10);
+  border-radius: 3px;
+}
+
+/* Audio player waveform bars */
+@keyframes waveform {
+  0%, 100% { height: 20%; }
+  50% { height: 80%; }
+}
+
+/* Grid background pattern */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Ripple effect */
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+.animate-ripple {
+  animation: ripple 1.5s ease-out forwards;
+}
+
+/* Shake animation for wrong answer */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Flip clock digit */
+@keyframes flip-in {
+  0% { transform: rotateX(90deg); opacity: 0; }
+  100% { transform: rotateX(0); opacity: 1; }
+}
+
+.animate-flip-in {
+  animation: flip-in 0.4s ease-out;
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
 }
