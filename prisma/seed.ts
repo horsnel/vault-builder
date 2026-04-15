@@ -5,7 +5,7 @@ async function main() {
   const artist = await db.artist.create({
     data: {
       email: 'demo@thevault.fm',
-      password: '5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8', // 'password'
+      password: 'ea14181d777bc6108ceaad3d28f79dc0ac62ade165f1206623c1aa0143988f57', // SHA-256('password' + salt)
       name: 'Midnight Echo',
       slug: 'midnight-echo',
       bio: 'Dark electronic artist from Brooklyn. New album dropping soon.',

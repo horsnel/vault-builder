@@ -1,4 +1,23 @@
 ---
+Task ID: 6
+Agent: Auth Fix
+Task: Fix password hashing mismatch causing "Invalid credentials" on login
+
+Work Log:
+- Diagnosed root cause: seed file stored SHA-256("password") but login route compared against SHA-256("password" + salt)
+- Added simpleHash() function (SHA-256 with salt) to /api/auth/login/route.ts
+- Added simpleHash() function to /api/auth/signup/route.ts for consistent hashing
+- Updated seed file with correct salted hash value
+- Re-seeded database with correct demo artist credentials
+- Added demo credentials hint box to ArtistAuth.tsx login view
+- Verified: demo login returns 200, wrong password returns 401, new signup + login works
+
+Stage Summary:
+- Auth fully functional: demo@thevault.fm / password
+- All 3 auth endpoints now use consistent SHA-256 + salt hashing
+- Demo credentials shown on login page for easy access
+
+---
 Task ID: 5
 Agent: Audio Watermarking System
 Task: Build DSSS audio watermarking engine with Python + integration

@@ -248,6 +248,15 @@ export default function ArtistAuth({ mode }: { mode: 'login' | 'signup' }) {
             </Button>
           </form>
 
+          {/* Demo credentials hint */}
+          {isLogin && (
+            <div className="mt-4 p-3 rounded-lg bg-purple-500/10 border border-purple-500/20 text-xs text-zinc-400">
+              <p className="font-semibold text-purple-300 mb-1">Demo Access</p>
+              <p>Email: <span className="text-zinc-200">demo@thevault.fm</span></p>
+              <p>Password: <span className="text-zinc-200">password</span></p>
+            </div>
+          )}
+
           {/* Toggle */}
           <div className="mt-6 text-center text-sm text-zinc-400">
             {isLogin ? (

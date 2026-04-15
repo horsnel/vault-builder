@@ -1,6 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 
+// SHA-256 hash function (same as /api/auth/route.ts)
+async function simpleHash(str: string): Promise<string> {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(str + 'vault-secret-salt-2024');
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 // POST /api/auth/signup
 export async function POST(request: NextRequest) {
   try {
@@ -31,11 +40,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create artist (store password as plain string for demo)
+    // Hash the password before storing
+    const hashedPassword = await simpleHash(password);
     const artist = await db.artist.create({
       data: {
         email,
-        password,
+        password: hashedPassword,
         name,
         slug,
         glowColor: '#a855f7',

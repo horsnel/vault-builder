@@ -1,6 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 
+// SHA-256 hash function (same as /api/auth/route.ts)
+async function simpleHash(str: string): Promise<string> {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(str + 'vault-secret-salt-2024');
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 // POST /api/auth/login
 export async function POST(request: NextRequest) {
   try {
@@ -22,8 +31,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Simple string comparison for demo (NO bcrypt)
-    if (artist.password !== password) {
+    // Hash the password before comparing
+    const hashedPassword = await simpleHash(password);
+    if (artist.password !== hashedPassword) {
       return NextResponse.json(
         { success: false, message: 'Invalid credentials' },
         { status: 401 }
